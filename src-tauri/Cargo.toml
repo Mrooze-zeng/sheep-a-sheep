@@ -1,0 +1,19 @@
+[package]
+name = "sheep-a-sheep"
+version = "1.0.0"
+description = "羊了个羊 (Sheep a Sheep) - Cross-platform 3-tile matching puzzle game"
+authors = ["Sheep a Sheep Developers"]
+edition = "2021"
+
+[lib]
+name = "sheep_a_sheep_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = [] }
+tauri-plugin-opener = "2"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"

@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#B9F170"/>
+      <stop offset="100%" stop-color="#76C73E"/>
+    </linearGradient>
+    <linearGradient id="card" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFFDF5"/>
+      <stop offset="100%" stop-color="#F1F8DF"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="112" fill="url(#bg)"/>
+  <!-- Tile shadow -->
+  <rect x="76" y="92" width="360" height="356" rx="64" fill="#4C8E22"/>
+  <!-- Tile face -->
+  <rect x="76" y="68" width="360" height="356" rx="64" fill="url(#card)" stroke="#579F28" stroke-width="14"/>
+  <!-- Sheep wool cloud -->
+  <g fill="#FFFFFF" stroke="#3B3A36" stroke-width="12" stroke-linejoin="round">
+    <circle cx="190" cy="215" r="54"/>
+    <circle cx="256" cy="182" r="62"/>
+    <circle cx="322" cy="215" r="54"/>
+    <circle cx="332" cy="278" r="52"/>
+    <circle cx="256" cy="306" r="58"/>
+    <circle cx="180" cy="278" r="52"/>
+  </g>
+  <!-- Smooth wool center fill -->
+  <ellipse cx="256" cy="248" rx="95" ry="74" fill="#FFFFFF"/>
+  <!-- Ears -->
+  <ellipse cx="166" cy="242" rx="28" ry="16" transform="rotate(-22 166 242)" fill="#F9D5B8" stroke="#3B3A36" stroke-width="10"/>
+  <ellipse cx="346" cy="242" rx="28" ry="16" transform="rotate(22 346 242)" fill="#F9D5B8" stroke="#3B3A36" stroke-width="10"/>
+  <!-- Face -->
+  <ellipse cx="256" cy="264" rx="64" ry="56" fill="#FFE2C8" stroke="#3B3A36" stroke-width="11"/>
+  <!-- Forehead wool tuft -->
+  <path d="M214 222 Q232 195 256 208 Q280 195 298 222 Q280 232 256 226 Q232 232 214 222 Z" fill="#FFFFFF" stroke="#3B3A36" stroke-width="9" stroke-linejoin="round"/>
+  <!-- Eyes -->
+  <circle cx="232" cy="262" r="10" fill="#2E2D2A"/>
+  <circle cx="280" cy="262" r="10" fill="#2E2D2A"/>
+  <circle cx="229" cy="258" r="3.5" fill="#FFFFFF"/>
+  <circle cx="277" cy="258" r="3.5" fill="#FFFFFF"/>
+  <!-- Blush -->
+  <ellipse cx="212" cy="278" rx="12" ry="7" fill="#FF9E9E" opacity="0.7"/>
+  <ellipse cx="300" cy="278" rx="12" ry="7" fill="#FF9E9E" opacity="0.7"/>
+  <!-- Smile -->
+  <path d="M244 282 Q256 296 268 282" fill="none" stroke="#3B3A36" stroke-width="8" stroke-linecap="round"/>
+  <!-- Little hooves -->
+  <rect x="206" y="346" width="28" height="36" rx="12" fill="#4A423C"/>
+  <rect x="278" y="346" width="28" height="36" rx="12" fill="#4A423C"/>
+</svg>
