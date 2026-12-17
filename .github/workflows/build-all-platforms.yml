@@ -127,7 +127,7 @@ jobs:
       - name: Init & Build Android APK
         run: |
           npx tauri android init --ci
-          npx tauri android build --apk true --target aarch64
+          npx tauri android build --apk --target aarch64 --ci
       - name: Upload Android APK
         uses: actions/upload-artifact@v4
         with:
