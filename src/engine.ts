@@ -146,10 +146,10 @@ function buildLevel1Slots(): SlotPos[] {
   return slots;
 }
 
-function buildLevel2Slots(rand: () => number, dense: boolean): SlotPos[] {
+function buildLevel2Slots(dense: boolean): SlotPos[] {
   const slots: SlotPos[] = [];
 
-  // Central multi-layer staggered pyramid (7 layers)
+  // Central multi-layer staggered pyramid (7 layers, exact 2.0 spacing per layer)
   const layers: Array<{ xs: number[]; ys: number[]; z: number }> = [
     // Layer 0: base 5x5
     { xs: [2, 4, 6, 8, 10], ys: [1, 3, 5, 7, 9], z: 0 },
@@ -170,9 +170,7 @@ function buildLevel2Slots(rand: () => number, dense: boolean): SlotPos[] {
   for (const layer of layers) {
     for (const x of layer.xs) {
       for (const y of layer.ys) {
-        // Add subtle organic jitter on middle layers for classic sheep-a-sheep feel
-        const jitterX = layer.z > 0 && layer.z < 6 ? (rand() < 0.25 ? (rand() < 0.5 ? -0.25 : 0.25) : 0) : 0;
-        slots.push({ x: x + jitterX, y, z: layer.z });
+        slots.push({ x, y, z: layer.z });
       }
     }
   }
@@ -220,10 +218,10 @@ export function createGameState(mode: GameMode): GameState {
     slots = buildLevel1Slots();
     typeCount = 3;
   } else if (mode === 'daily') {
-    slots = buildLevel2Slots(rand, false);
+    slots = buildLevel2Slots(false);
     typeCount = 11;
   } else {
-    slots = buildLevel2Slots(rand, true);
+    slots = buildLevel2Slots(true);
     typeCount = 14;
   }
 
@@ -285,16 +283,15 @@ export function createGameState(mode: GameMode): GameState {
 }
 
 /**
- * Checks whether a tile on the board is covered by any higher tile.
- * Overlap threshold 1.88 (slightly under 2.0) prevents false positives on adjacent tiles.
+ * Checks whether a tile on the board is covered by any strictly higher-layer tile.
+ * Overlap threshold 1.82 matches the visible card box inside `.tile` padding.
  */
 export function isTileBlocked(state: GameState, tile: Tile): boolean {
   if (tile.zone !== 'board') return false;
   for (const other of state.tiles) {
     if (other.zone !== 'board' || other.id === tile.id) continue;
-    // Higher z covers lower z; for equal z, higher id covers lower id
-    if (other.z > tile.z || (other.z === tile.z && other.id > tile.id)) {
-      if (Math.abs(other.x - tile.x) < 1.86 && Math.abs(other.y - tile.y) < 1.86) {
+    if (other.z > tile.z) {
+      if (Math.abs(other.x - tile.x) < 1.82 && Math.abs(other.y - tile.y) < 1.82) {
         return true;
       }
     }
