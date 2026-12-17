@@ -2,6 +2,15 @@
 
 使用 **Tauri v2 + TypeScript + Vite + PWA** 开发的跨平台「羊了个羊」同款三消堆叠益智小游戏，一套代码支持 **iOS、Android、macOS、Windows 以及 PWA（离线可安装网页版）**。
 
+🌐 **在线试玩（PWA）**：https://mrooze-zeng.github.io/sheep-a-sheep/  
+📦 **全平台安装包下载**：[GitHub Releases](https://github.com/Mrooze-zeng/sheep-a-sheep/releases)
+
+## 📸 游戏截图
+
+| 第 1 关 · 新手羊圈 | 第 2 关 · 经典地狱 | 每日可解挑战 |
+| :---: | :---: | :---: |
+| <img src="./docs/screenshots/level1.png" alt="第1关新手羊圈" width="240" /> | <img src="./docs/screenshots/level2.png" alt="第2关经典地狱" width="240" /> | <img src="./docs/screenshots/daily.png" alt="每日可解挑战" width="240" /> |
+
 ## ✨ 游戏特色
 
 - **经典三消堆叠玩法**：多层级遮挡判定（被压住的卡牌自动变暗锁定），底部 7 格消除槽，凑齐 3 张相同卡牌自动消除。
